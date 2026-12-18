@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# Редакторы и ОС
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*.docx
+
+# Архивы
+*.zip

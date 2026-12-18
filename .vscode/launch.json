@@ -1,0 +1,9 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    { "name": "Запустить сайт", "type": "debugpy", "request": "launch",
+      "program": "${workspaceFolder}/app.py", "cwd": "${workspaceFolder}", "console": "integratedTerminal" },
+    { "name": "Запустить тесты", "type": "debugpy", "request": "launch", "module": "unittest",
+      "args": ["-v"], "cwd": "${workspaceFolder}", "console": "integratedTerminal" }
+  ]
+}

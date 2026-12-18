@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart City — панель управления</title>
+  <link rel="stylesheet" href="web/style.css">
+</head>
+<body>
+  <header>
+    <div class="logo"><span>🏙️</span> Smart City <small>панель управления городом</small></div>
+    <label class="who">Вы вошли как
+      <select id="user"></select>
+    </label>
+  </header>
+
+  <main>
+    <section class="card wide">
+      <div class="head">
+        <h2>Устройства города</h2>
+        <span class="tag">Proxy + Decorator</span>
+      </div>
+      <p class="hint">Каждая команда проходит проверку прав (Proxy) и записывается в журнал (Decorator).
+        Наблюдатель может только читать, оператор — ещё и менять цвет светофора, администратор — всё.</p>
+      <div id="devices" class="devices"></div>
+    </section>
+
+    <section class="card">
+      <div class="head">
+        <h2>Добавить устройство</h2>
+        <span class="tag">Factory Method</span>
+      </div>
+      <p class="hint">Фабрика сама выберет класс и номер. Доступно только администратору.</p>
+      <form id="addForm">
+        <label>Тип
+          <select id="kind">
+            <option value="traffic_light">Светофор</option>
+            <option value="air">Датчик воздуха</option>
+            <option value="parking">Датчик парковки</option>
+          </select>
+        </label>
+        <label>Адрес <input id="location" placeholder="например, ул. Сатпаева, 22"></label>
+        <button>Установить</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="head">
+        <h2>Сообщить о происшествии</h2>
+        <span class="tag">Chain of Responsibility</span>
+      </div>
+      <p class="hint">Заявка идёт по цепочке, пока кто-то не возьмёт её себе.</p>
+      <form id="incForm">
+        <label>Что случилось <input id="incText" placeholder="например, не горит фонарь"></label>
+        <label>Серьёзность
+          <select id="incLevel">
+            <option value="1">1 — низкая (фонарь, мусор)</option>
+            <option value="2">2 — высокая (ДТП, пожар)</option>
+            <option value="3">3 — критическая (ЧС в городе)</option>
+          </select>
+        </label>
+        <button>Отправить</button>
+      </form>
+      <div class="chain" id="chain">
+        <div>Оператор<small>уровень 1</small></div><b>→</b>
+        <div>Служба 112<small>уровень 2</small></div><b>→</b>
+        <div>Акимат<small>уровень 3</small></div>
+      </div>
+      <ul id="incidents" class="list"></ul>
+    </section>
+
+    <section class="card wide">
+      <div class="head">
+        <h2>Журнал действий</h2>
+        <span class="tag">Decorator</span>
+      </div>
+      <table>
+        <thead><tr><th>Время</th><th>Пользователь</th><th>Устройство</th><th>Команда</th><th>Итог</th><th>Сообщение</th></tr></thead>
+        <tbody id="journal"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <div id="toast"></div>
+  <div id="loading"><div class="spinner"></div><p id="loadingText">Загрузка платформы…</p><small>Первая загрузка занимает 5–15 секунд: в браузер загружается Python.</small></div>
+  <script src="web/browser.js"></script>
+</body>
+</html>
